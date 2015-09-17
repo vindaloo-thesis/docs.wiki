@@ -4,7 +4,7 @@ Here, we present the state of the field when it comes to turning Haskell into Ja
 ## Glossary
 
 * **GHC:** Glorious Glasgow Haskell Compiler. By far the biggest and most used Haskell compiler.
-* **Core:** Intermediate minimal language used in the compilation pipeline of GHC. Can be seen either as a subset of Haskell or as a typed lambda-calculus extended with algebraic data types, equality constraints and coercions. GHC does the ma  jority of its optimizations as transformations https://github.com/faylang/fayon the Core representation. Somewhat readable. Architecture independent.
+* **Core:** Intermediate minimal language used in the compilation pipeline of GHC. Can be seen either as a subset of Haskell or as a typed lambda-calculus extended with algebraic data types, equality constraints and coercions. GHC does the ma  jority of its optimizations as transformations on the Core representation. Somewhat readable. Architecture independent.
 * **STG:** Spineless tagless G-machine. The next level of representation in GHC’s compilation, between Core and C--. A minimal functional language.  Platform-dependent. Code is represented in execution model with heap and stack. 
 * **UHC:** Utrecht Haskell Compiler
 * **C--**: Assembly language with C-like syntax      
