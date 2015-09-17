@@ -13,7 +13,7 @@ Writing a compiler is the traditional approach when implementing a language, but
 * [GHC's architecture](http://www.aosabook.org/en/ghc.html) (start reading at the heading "Compiling Haskell Code", inclusive, and stop at "Key Design Choices", exclusive)
   
   GHC has a huge API that can output code in all its intermediate formats. There also exist libraries for parsing these formats.
-* UHC does not have an API, but we could create a new backend for it. (TODO: link explaining UHC's architecture and what source representation our backend would have to use, were we to choose this approach.)
+* UHC does not have an API, but we could create a new backend for it.
 
 
 #### EDSL
