@@ -34,3 +34,9 @@ Follow the journey for a safe smart contract language for dapps!
   * Some of the problems noted in Ekblad's thesis probably carries over to our work and should be considered during decision making:
     * GHC's assumptions on the machine running the final code
     * Redundant low-level operations; many operations already exist in the target language
+
+### 2015-09-17
+* Read up a bit more on existing Haskell compilers
+* Compiled wiki for supervisor (reading list, JavaScript compilers and considerations). Summarized our progress and thoughts so far.
+* Migrated journal to wiki.
+* Got some input from ConsenSys on our thoughts so far.
