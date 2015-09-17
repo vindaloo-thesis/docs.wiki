@@ -1,5 +1,3 @@
-# Project resources
-
 Here we have gathered administrative stuff, links, journals, etc, relating to our master's thesis project.
 
 * [Our Trello board](https://trello.com/b/5PFBg5d3/exjobb) details planning and tasks.
