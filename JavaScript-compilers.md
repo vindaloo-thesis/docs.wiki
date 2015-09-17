@@ -2,21 +2,31 @@
 Here, we present the state of the field when it comes to turning Haskell into JavaScript - a short summary of notable projects and their approaches. JavaScript is the one high-level language of major interest today and looking at how maki  ng Haskell code run inside a web browser provides insight in how it can be ported to the EVM.
 
 ## Glossary
-* GHC: Glorious Glasgow Haskell Compiler. By far the biggest and most used Haskell compiler.
-* Core: Intermediate minimal language used in the compilation pipeline of GHC. Can be seen either as a subset of Haskell or as a typed lambda-calculus extended with algebraic data types, equality constraints and coercions. GHC does the ma  jority of its optimizations as transformations on the Core representation. Somewhat readable. Architecture independent.
-* STG: Spineless tagless G-machine. The next level of representation in GHC’s compilation, between Core and C--. A minimal functional language.  Platform-dependent. Represents 
+
+* **GHC:** Glorious Glasgow Haskell Compiler. By far the biggest and most used Haskell compiler.
+* **Core:** Intermediate minimal language used in the compilation pipeline of GHC. Can be seen either as a subset of Haskell or as a typed lambda-calculus extended with algebraic data types, equality constraints and coercions. GHC does the ma  jority of its optimizations as transformations on the Core representation. Somewhat readable. Architecture independent.
+* **STG:** Spineless tagless G-machine. The next level of representation in GHC’s compilation, between Core and C--. A minimal functional language.  Platform-dependent. Code is represented in execution model with heap and stack. 
+* **UHC:** Utrecht Haskell Compiler
+* **C--**: Assembly language with C-like syntax      
+
 
 ## Projects
 
-### JMacro
+### [JMacro](https://wiki.haskell.org/JMacro)
 **Approach:** EDSL
 
-### Haste
+Not a compiler, but an EDSL. Syntax implemented with [quasiquoting](https://wiki.haskell.org/Quasiquotation).
+
+### [Haste](http://haste-lang.org/)
 **Approach:** Cross-compilation via STG using GHC
  
 **Steps:**
 
-    Haskell -[GHC]-> STG -[Haste]-> AST -[Haste.link]-> AST -[Haste.prettyprint]-> JavaScript code]
+    Haskell -[GHC]-> STG -[Haste]-> AST -[Haste.link]-> AST -[Haste.prettyprint]-> JavaScript code
+
+Result of a Chalmer's master thesis project. Still maintained. Sizable runtime (around 60k)
+
+
 
 ### GHCJS
 **Approach:** Cross-compilation via STG using GHC. 
