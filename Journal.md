@@ -1,1 +1,36 @@
 Follow the journey for a safe smart contract language for dapps!
+
+### 2015-09-11
+* Set up project web page, trello board, calendar etc.
+* decided to focus on Haskell as a base for the language
+* Started parallell minimal implementation of EDSL and compiler.
+* Investigated compiler approach. We will not write our own parser/lexer from scratch. Currently investigating the GHC API and toolchain. The road from Haskell source to binary looks roughly like follows:
+
+	`[Parse tree] -Desugar-> [Core] -STGify-> [STG] -CodeGen-> C-- -Backend-> [LLVM/C/Native code]`
+
+	Core is a minimal reduced representatino of the Haskell source based on System FC (an extended typed lambda calculus).
+	STG (Spineless Tagless G-machine) is a functional, low-level language that work directly with an internal representation of a stack, a heap and registers. 
+	C-- is a portable assembly language.
+
+	Since Haskell has a lot of syntactic sugar and other high-level constructs, it would be beneficial to work with something more minimal. C-- and STG are both a bit too close to machine code to be compiled to LLL. Using the GHC API to compile to Core and then trnsform that to LLL seems like the best alternative if we are to take the compiler approach. We spent some time reading up on GHC, STG and Core and the native code generation, as well as trying to get some code to run. Thee is a library called extcore for working with Core files - unfortunately it doesn’t compile with the most recent stable version of GHC. We will try to see if we can get this working.
+* Investigated EDSL approach. Made a small stab at a shallow embedding but am having a hard time figuring out how to deal with function arguments and other language features.
+
+### 2015-09-14
+* Continued investigating EDSL-approach. In order to give users decent syntax for e.g. function definition, we will have to use Template Haskell to transform the AST:s of Haskell-expressions into our representation of the EDSL, which can then be translated to a target language. *Or* we could just use TH to go Haskell -> target language.
+* Compiled approach seems more promising, since GHC Core is a much smaller language than Haskell, so it should be easier to translate into almost any target language.
+* Continued looking into GHC and extcore for compilation. GHC has removed support for dumping core files in more recent versions - currently using version 7.6.3 for compatability. Set up Dockerfile based on GHC Dev machine (with GHC changed from 7.8.3 to 7.6.3), which compiles GHC fine. Found a Core-to-JS project in early stages called glomm that we survey for inspiration. Some work with setting up environment and dependencies. Got 7 out of 13 tests running - strings not working.
+
+### 2015-09-15
+* Found out that GHC's QuasiQuotation-extension could be used to give users of an EDSL a reasonable syntax (instead of using TemplateHaskell). However, this would include writing our own parser for the language.
+* Found out that Anton Ekblad, PhD-student at Chalmers, took the same approach as we're leaning towards in his master's thesis (using the GHC API and then implementing code generation), where he compiled Haskell to JavaScript. We should have a lot of insights to gain from studying his work.
+
+### 2015-09-16
+* Mandatory writing seminar.
+* Read through the relevant sections of Ekblad's master's thesis.
+  * It is not clear whether Core or STG is the optimal language to use as a basis for the code generation. (Ekblad chose STG) Core is lazy, which is hard to implement, but on the other hand STG might be too low-level. We will probably have to study Core, STG and LLL/EVM more closely to identify the better choice.
+  *  We don't yet understand Ekblad's distinction between different function applications, and whether this is relevant for us.
+  * Good specification of the project, metrics of success and limitations. Everything is not directly relevant but there is a lot of inspiration to be gathered for sure.
+  * Do we need an RTS as well?
+  * Some of the problems noted in Ekblad's thesis probably carries over to our work and should be considered during decision making:
+    * GHC's assumptions on the machine running the final code
+    * Redundant low-level operations; many operations already exist in the target language
