@@ -1,10 +1,20 @@
 # Major design decisions
 
+## Requirements and considerations
+
+The EVM is a bit special as an execution platform when compared to other modern machines such as x86, ARM, the JVM or a modern browser running JavaScript. These differences play a major role in our design decisions and what we can support. First off, both execution and storage is expensive in the EVM. In the foreseeable future, any realistic smart contract will have a small fottprint and not have a significant running time. Every instruction costs ether. Therefore it is very important to keep use of memory (both code size and allocation during runtime) and execution time to a minimum and not introduce any nasty surprises for the developer. Specifically, we will prioritize:
+
+* A small resulting output footprint. Any additional runtime or wrapping code should be kept to a very bare minimum.
+* Predictability on how expensive the resulting code will be.
+* Execution cost. It should not be significantly more expensive than to implement an equivalent program in any of the existing languages targetting the EVM. 
+
 ## Compilation or (E)DSL
 
 There are three major ways to implement Haskell (or a language derived from it) for a new platform: Compiled, interpreted or as an embedded domain-specific lannguage (EDSL). The interpreted approach is a non-option for our purposes of outputting smart contracts for the EVM.
 
 ## EDSL
+
+See reading list for an explanation of EDSLs in Haskell.
 
 ### Pros
 
@@ -51,3 +61,13 @@ After all optimization, Core is converted to STG - an even more minimal language
 #### C--
 
 Too low-level and platform dependent to be considerable.
+
+## Language features
+
+### Laziness
+
+In GHC, laziness is implemented through thunks. It is not yet clear if this is realistic in the EVM, since it makes it much harder to predict the execution cost of the resulting code as well as an extra exection cost that might be too high. This has to be further evaluated.
+
+### Strings
+
+In Haskell, strings are (linked) lists of Chars. In the EVM languages, they are managed as byte arrays. The Haskell approach is likely too expensive, so true Haskell-y strings might not be realistic.
