@@ -3,12 +3,35 @@
 ## Compiler tech
 This is a list of recommended reading for understanding the technologies we will be using or extending.
 
-### EVM, LLL, Solidity and Serpent
-The machine we will be implementing our language for is called the Ethereum Virtual Machine (EVM). It is programmed using bytecode/assembly instructions, but there also exist three higher-level languages: LLL, Solidity and Serpent. These are inspired by LISP, JavaScript and Python, respectively. Solidity is the language currently pushed for and most actively maintained and documented.
+### Source language embedding
+This section attempts to give an introduction to how our source language could be embedded.
 
-We do want to produce bytecode for the EVM in the end, but it might be beneficial to take a detour past another language that has already implemented some of the higher-level constructs that we will be using. Serpent uses this approach - it is compiled to LLL. We think this approach seems very appealing, because
-* LLL's LISP-like syntax is basically an abstract syntax tree, so having a compiler generate it should be very easy.
-* It is very low-level. In fact, all EVM opcodes are valid LLL syntax, so it gives us the flexibility of choosing the most suitable level of abstraction for each language feature we implement.
+#### Compiling
+
+#### EDSL
+Implementing an embedded domain specific language (EDSL) is a common way of quickly developing a small language without having to write a whole compiler from scratch. It is embedded in a host language, often piggybacking off of its type system and other language features. Programs in the EDSL is written directly in the host language, but using mostly/only functions and values from the EDSL. A small example with an EDSL for 2D geometric shapes in Haskell is shown below.
+
+	-- Functions and types from the EDSL
+	type Position = (Int,Int)         -- a position is specified by two integers
+
+    circle :: Position -> Shape       -- creates a unit circle at a position
+    square :: Position -> Shape       -- creates a unit square at a position
+    union  :: Shape -> Shape -> Shape -- joins two shapes into one
+    scale  :: Shape -> Int -> Shape   -- scale a shape by a factor
+
+    -- Example usage of the EDSL
+    newShape :: Shape
+    newShape = circle (5,0) `union` (square (3,3) `scale` 5)
+
+Since we are planning to implement a full-fledged programming language, we will have to provide some kind of constructs for specifying function arguments and bodies. Representing this internally is not hard, but giving developers a reasonable syntax for doing it *inside* Haskell is harder. (Simply defining them directly as Haskell functions will not work, as this will not result in a representation we can transform to what we want.) We have found two potential solutions, QuasiQuotations and Template Haskell.
+
+* [QuasiQuotations](https://wiki.haskell.org/Quasiquotation) is a language extension which allows for EDSLs to specify a completely new syntax, for use within Haskell. An example, taken from the link: `[expr|1 + 3 + 5|]` evaluates to the abstract syntax tree for the expression `1 + 3 + 5` given that `expr` is a QuasiQuoter for the EDSL, a data type whose values contains a parser. That is, we have to write a parser for our EDSL in order to use this approach.
+* [Template Haskell](https://web.archive.org/web/20100703060856/http://www.haskell.org/bz/thdoc.htm) is Haskell's metaprogramming functionality. It allows the programmer to write functions that take Haskell code, transforming it into new Haskell code. Using this, we could let the programmer specify their functions as if they were regular Haskell functions, which are then transformed by a TH function, either to our EDSL representation or directly to the target language. 
+
+### Target language(s)
+The machine we will be implementing our language for is called the Ethereum Virtual Machine (EVM). It is programmed using bytecode/assembly instructions, but there also exist three higher-level languages which compile down to it: LLL, Solidity and Serpent. These are inspired by LISP, JavaScript and Python, respectively. Solidity is the language currently pushed for and most actively maintained and documented.
+
+As explained on the [[Considerations]] page, our current plan is to compile our language to LLL.
 
 Some links to resources follow. They shouldn't have to be read thourougly, they are mostly supplied for reference and completeness.
 
@@ -17,9 +40,6 @@ Some links to resources follow. They shouldn't have to be read thourougly, they 
 * ([Solidity tutorial](https://github.com/ethereum/wiki/wiki/Solidity-Tutorial))
 * ([Serpent tutorial](https://github.com/ethereum/wiki/wiki/Serpent))
 
-### GHC
-
-### EDSLs
 
 ## Blockchains, Ethereum and smart contracts
 This is a list of recommended reading for understanding the domains our language will be used in. They are meant to be read in order.
