@@ -1,7 +1,8 @@
 # Reading list (under construction)
+This page should give a reasonable introduction to the concepts related to our thesis work. Most of it is links, but in some cases we were unable to find a concise summary of a topic and wrote it ourselves instead.
 
 ## Compiler tech
-This is a list of recommended reading for understanding the technologies we will be using or extending.
+This section introduces to the technologies we might be using or extending.
 
 ### Source language embedding
 This section attempts to give an introduction to how our source language could be embedded.
@@ -9,11 +10,8 @@ This section attempts to give an introduction to how our source language could b
 #### Compiling
 Writing a compiler is the traditional approach when implementing a language, but creating a lexer, parser, type checker and all the other parts of the pipeline from scratch is probably too much of an undertaking for our resources (and not much of a contribution to the field anyway). However, using an existing Haskell compiler, we can make use of the work of others for parsing, lexing, typechecking and maybe some optimization. This is the path taken by a majority of projects similar to ours. The two considerable alternatives are GHC and UHC.
 
-* [GHC's architecture](http://www.aosabook.org/en/ghc.html) (start reading at the heading "Compiling Haskell Code", inclusive, and stop at "Key Design Choices", exclusive)
-  
-  GHC has a huge API that can output code in all its intermediate formats. There also exist libraries for parsing these formats.
-* UHC does not have an API, but we could create a new backend for it. (TODO: link explaining UHC's architecture and what source representation our backend would have to use, were we to choose this approach.)
-
+* [GHC's architecture](http://www.aosabook.org/en/ghc.html) (start reading at the heading "Compiling Haskell Code", inclusive, and stop at "Key Design Choices", exclusive.) GHC has a huge API that can output code in all its intermediate formats.
+* UHC has neither an API nor documentation of its internals, but we could possibly create a new backend for it.
 
 #### EDSL
 Implementing an embedded domain specific language (EDSL) is a common way of quickly developing a small language without having to write a whole compiler from scratch. It is embedded in a host language, often piggybacking off of its type system and other language features. Programs in the EDSL is written directly in the host language, but using mostly/only functions and values from the EDSL. A small example with an EDSL for 2D geometric shapes in Haskell is shown below.
@@ -55,8 +53,8 @@ Most of the links are to the same page, namely the Ethereum white paper. Since i
 
 ### Blockchain basics
 These articles explain what blockchains are through a real-world example: Bitcoin, which was in fact the first example of a blockchain.
-* [The bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf), the original description of a blockchain (sections 1-5, 9)
-* [Another way of viewing bitcoin](https://github.com/ethereum/wiki/wiki/White-Paper#bitcoin-as-a-state-transition-system)
+* [The bitcoin white paper](https://bitcoin.org/bitcoin.pdf), the original description of a blockchain (sections 1-5, 9)
+* https://github.com/ethereum/wiki/wiki/White-Paper#bitcoin-as-a-state-transition-system
 
 ### Evolving blockchain tech
 These sections explain how blockchain tech can be useful in domains other than money.
@@ -73,4 +71,4 @@ Here we take a closer look at some of the technical details of Ethereum, the blo
 ### Potential applications
 As a bit of an optional aside, this section gives examples of applications that could be implemented on Ethereum, and as such, hopefully also in our programming language.
 * https://github.com/ethereum/wiki/wiki/White-Paper#applications (This is an exception to what was said before: all sub-sections are relevant. Thus, read until you reach the heading "Miscellanea And Concerns".)
-* IBM uses Ethereum for Internet of things: https://pdf.yt/d/esMcC00dKmdo53-_ (page 4-7, 12)
+* [IBM uses Ethereum for Internet of things](https://pdf.yt/d/esMcC00dKmdo53-_) (page 4-7, 12)
