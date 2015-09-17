@@ -52,3 +52,13 @@ Code footprint huge (couple of MB for trivial program). Slow.
 **Steps:**
 
     Fay -[GHC.Typechecking]-> Fay -[haskell-src-exts.Parsing/Lexing]-> Annotated Haskell AST -[Desugaring]-> AST -[haskell-names.Annotate] -> Further annotated AST -[Code generation]-> JavaScript AST -[Printing]-> JavaScript code
+
+### [glomm](https://github.com/soenkehahn/glomm)
+
+**Approach:** Core to JavaScript compiler
+
+**Steps:**
+
+    Haskell -[GHC]-> Core -[extcore]-> AST -[glomm]-> JavaScript
+
+Very immature, but of interest because it takes GHC Core dump as input (rather than STG) and has a small runtime.
