@@ -42,7 +42,7 @@ Creating a lexer, parser and all the other parts of a compiler pipeline from scr
 * More upfront overhead in setting up and understanding GHC and external APIs and libraries.
 * Documentation is lacking and a lot of the links on the online GHC documentation is dead and not mirrored elsewhere.
 
-### Targets
+### Sources
 
 Having decided to go for a compiled approach, we have to make a decision on how far we want to use the GHC compilation pipeline. In the Haskell -> Haskell AST -> Core -> STG -> C-- -> Binary flow, we could potentially use either of the intermediate steps as input. Currently we are weighing between Core and STG, and Core seems like the best bet at the moment.
 
@@ -61,6 +61,18 @@ After all optimization, Core is converted to STG - an even more minimal language
 #### C--
 
 Too low-level and platform dependent to be considerable.
+
+### Targets
+
+We can choose between emitting EVM bytecodes directly, or go via one of the existing EVM languages and use an existing compiler to conduct the last step. of the current languages, Solidity and LLL compile diretly to bytecodes while Serpent compiles to LLL. 
+
+#### EVM bytecodes
+
+#### LLL
+Given LLLs Lisp-like (functional, somewhat closer to Haskell than the others) and low-level nature, it would be the language of choice if any. It has all EVM operations available, as well as some higher level operations. The include function would also help us with linking. Basically we get the same capabilities as EVM bytecodes with more ease. 
+
+
+
 
 ## Language features
 
