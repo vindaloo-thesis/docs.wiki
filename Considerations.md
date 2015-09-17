@@ -31,7 +31,16 @@ After surveying this approach and what it would entail, as well as Fay (a Haskel
 
 ## Compilation (using GHC APIs)
 
-Creating a lexer, parser and all the other parts of a compiler pipeline from scratch is probably too much of an undertaking for our resources (and not much of a contribution to the field anyway). However, using an existing Haskell compiler, we can make use of the work of others for parsing, lexing, typechecking and maybe some optimization. This is the path taken by a majority of projects similar to ours (see reading list). The two considerable alternatives are GHC (which has a huge API that has been used for similar projects in the past, see reading list) and UHC (which we could potentially create a backend for). The severe lack of documentation and consideration for external developers (modularization etc) in the UHC workflow makes GHC the most attractive alternative. GHC can output code in all its intermediate formats and libraries exist for parsing and creating ASTs from these files. 
+Creating a lexer, parser and all the other parts of a compiler pipeline from scratch is probably too much of an undertaking for our resources (and not much of a contribution to the field anyway). However, using an existing Haskell compiler, we can make use of the work of others for parsing, lexing, typechecking and maybe some optimization. This is the path taken by a majority of projects similar to ours (see reading list). The Haskell compilers we have looked at are:
+
+* GHC (Glorious Glasgow Haskell Compiler). The de-facto compiler since a long time. Has an API that has been used extensively, is actively maintained and has a big community. Its API is used by the majority of projects similar to ours. Has several popular language extensions that are heavily used in the field. GHC can output code in all its intermediate formats and libraries exist for parsing and creating ASTs from these files. 
+* UHC (Utrecht Haskell Compiler). Compiles almost all of Haskell and has pluggable backends. Could have been interesting, but the severe lack of documentation and a codebase that does not accomodate well for external developers makes it less attractive.
+* YHC (York haskell Compiler). Has its own Core language that has been ported to JavaScript and Erlang in the past. However, it is not finished and not maintained or under development and was therefore not considered.
+* Yale Haskell. Implemented in Lisp and also has a backend that compiles to Lisp. Not actively maintained for at least a decade or two and was not considered.
+* LHC (LLVM Haskell Compiler). Compiles Haskell to LLVM. While a LLVM->EVM compiler would be very interesting and would accomodate also for other languages, it was considered out of scope of our work and therefore not considered.
+
+See the reading list and JavaScript compilers pages for similar projects that have used them and external references. 
+
 
 ### Pros
 
