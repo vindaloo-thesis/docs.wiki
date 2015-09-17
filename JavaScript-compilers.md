@@ -4,7 +4,7 @@ Here, we present the state of the field when it comes to turning Haskell into Ja
 ## Glossary
 
 * **GHC:** Glorious Glasgow Haskell Compiler. By far the biggest and most used Haskell compiler.
-* **Core:** Intermediate minimal language used in the compilation pipeline of GHC. Can be seen either as a subset of Haskell or as a typed lambda-calculus extended with algebraic data types, equality constraints and coercions. GHC does the ma  jority of its optimizations as transformations on the Core representation. Somewhat readable. Architecture independent.
+* **Core:** Intermediate minimal language used in the compilation pipeline of GHC. Can be seen either as a subset of Haskell or as a typed lambda-calculus extended with algebraic data types, equality constraints and coercions. GHC does the ma  jority of its optimizations as transformations https://github.com/faylang/fayon the Core representation. Somewhat readable. Architecture independent.
 * **STG:** Spineless tagless G-machine. The next level of representation in GHC’s compilation, between Core and C--. A minimal functional language.  Platform-dependent. Code is represented in execution model with heap and stack. 
 * **UHC:** Utrecht Haskell Compiler
 * **C--**: Assembly language with C-like syntax      
@@ -24,11 +24,11 @@ Not a compiler, but an EDSL. Syntax implemented with [quasiquoting](https://wiki
 
     Haskell -[GHC]-> STG -[Haste]-> AST -[Haste.link]-> AST -[Haste.prettyprint]-> JavaScript code
 
-Result of a Chalmer's master thesis project. Still maintained. Sizable runtime (around 60k)
+Result of a Chalmer's [master thesis](http://haste-lang.org/hastereport.pdf) project. Still maintained. Sizable runtime (around 60k)
 
 
 
-### GHCJS
+### [GHCJS](https://github.com/ghcjs/ghcjs)
 **Approach:** Cross-compilation via STG using GHC. 
 
 **Steps:**
@@ -37,7 +37,7 @@ Result of a Chalmer's master thesis project. Still maintained. Sizable runtime (
 
 Goes directly to JS code from STG without intermediate symbolic representation. Build pocess and workflow not really documented. Code footprint big (100s of kb for trivial example).
 
-### UHC backend
+### [UHC backend](https://wiki.haskell.org/UHC)
 **Approach:** Cross-compilation via UHC core through a UHC backend
 
 **Steps:**
@@ -46,7 +46,7 @@ Goes directly to JS code from STG without intermediate symbolic representation. 
 
 Code footprint huge (couple of MB for trivial program). Slow.
 
-### Fay
+### [Fay](https://github.com/faylang/fay)
 **Approach:** Subset of Haskell that compiles to JavaScript.
 
 **Steps:**
