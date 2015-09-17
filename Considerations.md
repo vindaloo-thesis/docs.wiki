@@ -1,1 +1,53 @@
 # Major design decisions
+
+## Compilation or (E)DSL
+
+There are three major ways to implement Haskell (or a language derived from it) for a new platform: Compiled, interpreted or as an embedded domain-specific lannguage (EDSL). The interpreted approach is a non-option for our purposes of outputting smart contracts for the EVM.
+
+## EDSL
+
+### Pros
+
+* Easy to get started and working incrementally improving on.
+* Natural way to create an algebraic representation of the language
+* Guaranteed to be type safe
+
+### Cons
+
+* Have to do everything from scratch. All language features have to be considered and implemented.
+* Not trivial to get the desirable syntax for functions etc (this can be achieved using quasiquotation and Haskell templates, which we are not familiar with at the moment).
+
+After surveying this approach and what it would entail, as well as Fay (a Haskell-to-JavaScript EDSL, see reading list), we decided that compilation seems much more fruitful.
+
+## Compilation (using GHC APIs)
+
+Creating a lexer, parser and all the other parts of a compiler pipeline from scratch is probably too much of an undertaking for our resources (and not much of a contribution to the field anyway). However, using an existing Haskell compiler, we can make use of the work of others for parsing, lexing, typechecking and maybe some optimization. This is the path taken by a majority of projects similar to ours (see reading list). The two considerable alternatives are GHC (which has a huge API that has been used for similar projects in the past, see reading list) and UHC (which we could potentially create a backend for). The severe lack of documentation and consideration for external developers (modularization etc) in the UHC workflow makes GHC the most attractive alternative. GHC can output code in all its intermediate formats and libraries exist for parsing and creating ASTs from these files. 
+
+### Pros
+
+* Can make use of work of others (using GHC for parsing, lexing and maybe optimization)
+
+### Cons
+
+* More upfront overhead in setting up and understanding GHC and external APIs and libraries.
+* Documentation is lacking and a lot of the links on the online GHC documentation is dead and not mirrored elsewhere.
+
+### Targets
+
+Having decided to go for a compiled approach, we have to make a decision on how far we want to use the GHC compilation pipeline. In the Haskell -> Haskell AST -> Core -> STG -> C-- -> Binary flow, we could potentially use either of the intermediate steps as input. Currently we are weighing between Core and STG, and Core seems like the best bet at the moment.
+
+#### Haskell AST
+
+A parsed and lexed representation of the original input code. Since Haskell has a lot of sugar and higher-level constructs that map to lower-level functions, using this as input means that we have a big language to cover.
+
+#### Core
+
+Basically a minimal subset of Haskell, while still not transformed to encapsulate the execution model (which is adapted to run fast and well on more traditional architectures). Syntactic sugar is gone and only a bare minimum is left from the original Haskell. We can choose which optimizations we want GHC to do for us - some might be beneficial to get more aptimized code while other might actually add extra overhead on the EVM platform.
+
+#### STG
+
+After all optimization, Core is converted to STG - an even more minimal language. One thing that speaks against STG as an input is that thunks have been generated to implement laziness - something that is beneficial for most platforms but might be too expensive on the EVM today.
+
+#### C--
+
+Too low-level and platform dependent to be considerable.
