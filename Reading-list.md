@@ -28,8 +28,8 @@ Most of the links are to the same page, namely the Ethereum white paper. Since i
 
 ### Blockchain basics
 These articles explain what blockchains are through a real-world example: Bitcoin, which was in fact the first example of a blockchain.
-* The bitcoin whitepaper, the original description of a blockchain: https://bitcoin.org/bitcoin.pdf (sections 1-5, 9)
-* Another way of viewing bitcoin: https://github.com/ethereum/wiki/wiki/White-Paper#bitcoin-as-a-state-transition-system
+* [The bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf), the original description of a blockchain (sections 1-5, 9)
+* [Another way of viewing bitcoin](https://github.com/ethereum/wiki/wiki/White-Paper#bitcoin-as-a-state-transition-system)
 
 ### Evolving blockchain tech
 These sections explain how blockchain tech can be useful in domains other than money.
