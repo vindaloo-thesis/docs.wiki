@@ -1,0 +1,1 @@
+Follow the journey for a safe smart contract language for dapps!
