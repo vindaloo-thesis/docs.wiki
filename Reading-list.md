@@ -4,9 +4,7 @@
 This is a list of recommended reading for understanding the technologies we will be using or extending.
 
 ### EVM, LLL, Solidity and Serpent
-The machine we will be implementing our language for is called the Ethereum Virtual Machine (EVM). It is programmed using bytecode/assembly instructions, but there also exist three higher-level languages: LLL, Solidity and Serpent, inspired by LISP, JavaScript and Python, respectively. We do want to produce bytecode for the EVM in the end, but it might be beneficial to take a detour past another language that has already implemented some of the higher-level constructs that we will be using. Serpent uses this approach, it is compiled to LLL.
-
-* 
+The machine we will be implementing our language for is called the Ethereum Virtual Machine (EVM). It is programmed using bytecode/assembly instructions, but there also exist three higher-level languages: [LLL](https://github.com/ethereum/cpp-ethereum/wiki/LLL-PoC-6), [Solidity](https://github.com/ethereum/wiki/wiki/Solidity-Tutorial) and [Serpent](https://github.com/ethereum/wiki/wiki/Serpent). These are inspired by LISP, JavaScript and Python, respectively. Solidity is the language currently pushed for and most heavily maintained and documented. We do want to produce bytecode for the EVM in the end, but it might be beneficial to take a detour past another language that has already implemented some of the higher-level constructs that we will be using. Serpent uses this approach - it is compiled to LLL.
 
 ### GHC
 
