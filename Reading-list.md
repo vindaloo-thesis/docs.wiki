@@ -1,4 +1,4 @@
-# Reading list (under construction)
+# Reading list
 This page should give a reasonable introduction to the concepts related to our thesis work. Most of it is links, but in some cases we were unable to find a concise summary of a topic and wrote it ourselves instead.
 
 ## Compiler tech
