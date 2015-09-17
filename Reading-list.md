@@ -2,7 +2,7 @@
 This page should give a reasonable introduction to the concepts related to our thesis work. Most of it is links, but in some cases we were unable to find a concise summary of a topic and wrote it ourselves instead. The reading list is split into two parts, the first gives an introduction to the technologies that are relevant when implementing our language, while the second explains the domain of our language.
 
 ## Language implementation tech
-This section introduces to the technologies we might be using or extending. It is split into two parts, the first discusses how our source language should be embedded and translated, while the second gives an overview of the different options for a target language.
+This section introduces the technologies we might be using or extending. It is split into two parts, the first discusses how our source language could be embedded and translated, while the second gives an overview of the different options for a target language.
 
 ### Source language embedding
 We see two possible approaches for embedding our language: either constructing a compiler for it, or embedding it in a host language.
