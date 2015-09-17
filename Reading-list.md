@@ -1,16 +1,16 @@
 # Reading list
-This page should give a reasonable introduction to the concepts related to our thesis work. Most of it is links, but in some cases we were unable to find a concise summary of a topic and wrote it ourselves instead.
+This page should give a reasonable introduction to the concepts related to our thesis work. Most of it is links, but in some cases we were unable to find a concise summary of a topic and wrote it ourselves instead. The reading list is split into two parts, the first gives an introduction to the technologies that are relevant when implementing our language, while the second explains the domain of our language.
 
-## Compiler tech
-This section introduces to the technologies we might be using or extending.
+## Language implementation tech
+This section introduces to the technologies we might be using or extending. It is split into two parts, the first discusses how our source language should be embedded and translated, while the second gives an overview of the different options for a target language.
 
 ### Source language embedding
-This section attempts to give an introduction to how our source language could be embedded.
+We see two possible approaches for embedding our language: either constructing a compiler for it, or embedding it in a host language.
 
 #### Compiling
 Writing a compiler is the traditional approach when implementing a language, but creating a lexer, parser, type checker and all the other parts of the pipeline from scratch is probably too much of an undertaking for our resources (and not much of a contribution to the field anyway). However, using an existing Haskell compiler, we can make use of the work of others for parsing, lexing, typechecking and maybe some optimization. This is the path taken by a majority of projects similar to ours. The two considerable alternatives are GHC and UHC.
 
-* [GHC's architecture](http://www.aosabook.org/en/ghc.html) (start reading at the heading "Compiling Haskell Code", inclusive, and stop at "Key Design Choices", exclusive.) GHC has a huge API that can output code in all its intermediate formats.
+* [GHC's architecture](http://www.aosabook.org/en/ghc.html) (start reading at the heading "Compiling Haskell Code", inclusive, and stop at "Key Design Choices", exclusive.) GHC has a huge API that can output code in all its intermediate formats. This could be used as the basis for code generation in our target language.
 * UHC has neither an API nor documentation of its internals, but we could possibly create a new backend for it.
 
 #### EDSL
