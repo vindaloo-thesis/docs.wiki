@@ -1,8 +1,10 @@
 # Major design decisions
 
+Here, we present the different paths that can be taken to achieve our goal, together with judgements on which are viable and motivations for our judgements. Any unfamiliar concepts should be looked up in the [[Reading-list]].
+
 ## Requirements and considerations
 
-The EVM is a bit special as an execution platform when compared to other modern machines such as x86, ARM, the JVM or a modern browser running JavaScript. These differences play a major role in our design decisions and what we can support. First off, both execution and storage is expensive in the EVM. In the foreseeable future, any realistic smart contract will have a small fottprint and not have a significant running time. Every instruction costs ether. Therefore it is very important to keep use of memory (both code size and allocation during runtime) and execution time to a minimum and not introduce any nasty surprises for the developer. Specifically, we will prioritize:
+The EVM is a bit special as an execution platform when compared to other modern machines such as x86, ARM, the JVM or a modern browser running JavaScript. These differences play a major role in our design decisions and what we can support. First off, both execution and storage is expensive in the EVM. In the foreseeable future, any realistic smart contract will have a small footprint and not have a significant running time. Every instruction costs ether. Therefore it is very important to keep use of memory (both code size and allocation during runtime) and execution time to a minimum and not introduce any nasty surprises for the developer. Specifically, we will prioritize:
 
 * A small resulting output footprint. Any additional runtime or wrapping code should be kept to a very bare minimum.
 * Predictability on how expensive the resulting code will be.
@@ -14,7 +16,7 @@ There are three major ways to implement Haskell (or a language derived from it) 
 
 ## EDSL
 
-See reading list for an explanation of EDSLs in Haskell.
+See [[Reading-list]] for an explanation of EDSLs in Haskell.
 
 ### Pros
 
@@ -31,7 +33,7 @@ After surveying this approach and what it would entail, as well as Fay (a Haskel
 
 ## Compilation (using GHC APIs)
 
-Creating a lexer, parser and all the other parts of a compiler pipeline from scratch is probably too much of an undertaking for our resources (and not much of a contribution to the field anyway). However, using an existing Haskell compiler, we can make use of the work of others for parsing, lexing, typechecking and maybe some optimization. This is the path taken by a majority of projects similar to ours (see reading list). The Haskell compilers we have looked at are:
+Creating a lexer, parser and all the other parts of a compiler pipeline from scratch is probably too much of an undertaking for our resources (and not much of a contribution to the field anyway). However, using an existing Haskell compiler, we can make use of the work of others for parsing, lexing, typechecking and maybe some optimization. This is the path taken by a majority of projects similar to ours (see [[Reading-list]]). The Haskell compilers we have looked at are:
 
 * GHC (Glorious Glasgow Haskell Compiler). The de-facto compiler since a long time. Has an API that has been used extensively, is actively maintained and has a big community. Its API is used by the majority of projects similar to ours. Has several popular language extensions that are heavily used in the field. GHC can output code in all its intermediate formats and libraries exist for parsing and creating ASTs from these files. 
 * UHC (Utrecht Haskell Compiler). Compiles almost all of Haskell and has pluggable backends. Could have been interesting, but the severe lack of documentation and a codebase that does not accomodate well for external developers makes it less attractive.
@@ -39,7 +41,7 @@ Creating a lexer, parser and all the other parts of a compiler pipeline from scr
 * Yale Haskell. Implemented in Lisp and also has a backend that compiles to Lisp. Not actively maintained for at least a decade or two and was not considered.
 * LHC (LLVM Haskell Compiler). Compiles Haskell to LLVM. While a LLVM->EVM compiler would be very interesting and would accomodate also for other languages, it was considered out of scope of our work and therefore not considered.
 
-See the reading list and JavaScript compilers pages for similar projects that have used them and external references. 
+See the [[Reading-list]] and [[JavaScript-Compilers]] pages for similar projects that have used them and external references. 
 
 
 ### Pros
