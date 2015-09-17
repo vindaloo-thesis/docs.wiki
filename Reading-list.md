@@ -10,9 +10,7 @@ This section attempts to give an introduction to how our source language could b
 #### Compiling
 Writing a compiler is the traditional approach when implementing a language, but creating a lexer, parser, type checker and all the other parts of the pipeline from scratch is probably too much of an undertaking for our resources (and not much of a contribution to the field anyway). However, using an existing Haskell compiler, we can make use of the work of others for parsing, lexing, typechecking and maybe some optimization. This is the path taken by a majority of projects similar to ours. The two considerable alternatives are GHC and UHC.
 
-* [GHC's architecture](http://www.aosabook.org/en/ghc.html) (start reading at the heading "Compiling Haskell Code", inclusive, and stop at "Key Design Choices", exclusive)
-  
-  GHC has a huge API that can output code in all its intermediate formats. There also exist libraries for parsing these formats.
+* [GHC's architecture](http://www.aosabook.org/en/ghc.html) (start reading at the heading "Compiling Haskell Code", inclusive, and stop at "Key Design Choices", exclusive.) GHC has a huge API that can output code in all its intermediate formats.
 * UHC does not have an API, but we could create a new backend for it. (TODO: link explaining UHC's architecture and what source representation our backend would have to use, were we to choose this approach.)
 
 
