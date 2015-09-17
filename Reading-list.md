@@ -47,7 +47,10 @@ Some links to resources follow. They shouldn't have to be read thourougly, they 
 
 
 ## Blockchains, Ethereum and smart contracts
-This is a list of recommended reading for understanding the domains our language will be used in. They are meant to be read in order.
+
+To have a full understanding of the Ethereum blockchain and smart contracts is not necessary to follow our work. The EVM is, for our purposes, a target platform just as any other. Still, a general understanding of the capabilities, limitations, current state of development and what makes it special will be helpful.
+
+Below is a list of recommended reading for understanding the domains our language will be used in. They are meant to be read in order.
 
 Most of the links are to the same page, namely the Ethereum white paper. Since it lacks numbered sections, we chose to link directly to the relevant parts. In other words, in these cases it is only necessary to read from the linked position to the next heading; the next section is relevant iff it is linked to from here, including sub-sections.
 
