@@ -2,7 +2,7 @@
 This page should give a reasonable introduction to the concepts related to our thesis work. Most of it is links, but in some cases we were unable to find a concise summary of a topic and wrote it ourselves instead.
 
 ## Compiler tech
-This section introduces to the technologies we will be using or extending.
+This section introduces to the technologies we might be using or extending.
 
 ### Source language embedding
 This section attempts to give an introduction to how our source language could be embedded.
