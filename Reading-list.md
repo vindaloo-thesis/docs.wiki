@@ -4,6 +4,8 @@ This page should give a reasonable introduction to the concepts related to our t
 ## Language implementation tech
 This section introduces the technologies we might be using or extending when implementing our language. It is split into two parts, the first discusses how our source language could be embedded and translated, while the second gives an overview of the different options for a target language.
 
+A [Haskell to .NET CLR compiler paper](https://nerget.com/thesis.pdf) explaning a lot of the process involved. .NET/OO specific stuff is irrelevant to us, but still gives some insight.
+
 ### Source language embedding
 We see two possible approaches for embedding our language: either constructing a compiler for it, or embedding it in a host language.
 
