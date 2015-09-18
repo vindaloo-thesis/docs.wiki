@@ -1,4 +1,4 @@
-Follow the journey for a safe smart contract language for dapps!
+This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
 ### 2015-09-17
 * Read up a bit more on existing Haskell compilers
