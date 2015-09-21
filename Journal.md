@@ -1,5 +1,8 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
+### 2015-09-21
+* Wrote planning report.
+
 ### 2015-09-18
 * Wrote planning report.
 * Read parts of a master's thesis, concerning compiling functional languages with rich type systems to object-oriented VMs.
