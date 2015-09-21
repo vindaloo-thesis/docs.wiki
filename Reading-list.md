@@ -2,7 +2,9 @@
 This page should give a reasonable introduction to the concepts related to our thesis work. Most of it is links, but in some cases we were unable to find a concise summary of a topic and wrote it ourselves instead. The reading list is split into two parts, the first gives an introduction to the technologies that are relevant when implementing our language, while the second explains the domain of our language.
 
 ## Language implementation tech
-This section introduces to the technologies we might be using or extending. It is split into two parts, the first discusses how our source language should be embedded and translated, while the second gives an overview of the different options for a target language.
+This section introduces the technologies we might be using or extending when implementing our language. It is split into two parts, the first discusses how our source language could be embedded and translated, while the second gives an overview of the different options for a target language.
+
+A [Haskell to .NET CLR compiler paper](https://nerget.com/thesis.pdf) explaning a lot of the process involved. .NET/OO specific stuff is irrelevant to us, but still gives some insight.
 
 ### Source language embedding
 We see two possible approaches for embedding our language: either constructing a compiler for it, or embedding it in a host language.
@@ -50,9 +52,7 @@ Some links to resources follow. They shouldn't have to be read thourougly, they 
 
 To have a full understanding of the Ethereum blockchain and smart contracts is not necessary to follow our work. The EVM is, for our purposes, a target platform just as any other. Still, a general understanding of the capabilities, limitations, current state of development and what makes it special will be helpful.
 
-Below is a list of recommended reading for understanding the domains our language will be used in. They are meant to be read in order.
-
-Most of the links are to the same page, namely the Ethereum white paper. Since it lacks numbered sections, we chose to link directly to the relevant parts. In other words, in these cases it is only necessary to read from the linked position to the next heading; the next section is relevant iff it is linked to from here, including sub-sections.
+Below is an ordered(!) list of recommended reading for understanding how our language will be used. Most of the links are to the same page, namely the Ethereum white paper. Since it lacks numbered sections, we chose to link directly to the relevant parts. In other words, in these cases it is only necessary to read from the linked position to the next heading; the next section is relevant iff it is linked to from here, including sub-sections.
 
 ### Blockchain basics
 These articles explain what blockchains are through a real-world example: Bitcoin, which was in fact the first example of a blockchain.
