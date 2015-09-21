@@ -1,5 +1,9 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
+### 2015-09-18
+* Wrote planning report.
+* Read parts of a master's thesis, concerning compiling functional languages with rich type systems to object-oriented VMs.
+
 ### 2015-09-17
 * Read up a bit more on existing Haskell compilers
 * Compiled wiki for supervisor (reading list, JavaScript compilers and considerations). Summarized our progress and thoughts so far.
