@@ -2,6 +2,7 @@ This is a journal to keep track of what we have tried and done. Outsiders are no
 
 ### 2015-09-21
 * Wrote planning report.
+* Went through paper and code for Haskell->.NET compiler, glomm, example code for working with core, haste
 
 ### 2015-09-18
 * Wrote planning report.
