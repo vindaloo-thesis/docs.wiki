@@ -1,5 +1,9 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
+### 2015-09-22
+* Wrote planning report, started on the actual time plan.
+* Meeting with Prasad, notes: [[Supervisor meeting 2015-09-22]]
+
 ### 2015-09-21
 * Wrote planning report.
 * Went through paper and code for Haskell->.NET compiler, glomm, example code for working with core, haste
