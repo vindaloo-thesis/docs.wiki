@@ -1,5 +1,11 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
+### 2015-09-23
+* Refreshed memory on different formal semantics:
+  * **Operational semantics** specifies program meaning in terms of implementation on some machine. Good for small examples and implementation, hard to reason about.
+  * **Denotational semantics** specifies meaning in terms of maths. Good for doing provably correct implementations.
+  * **Axiomatic semantics** defines axioms or inference rules for different expressions in the language, which gives ability to transform assertions on the program to new assertions: pre-/postconditions, etc. Good for reasoning about particular properties and formal verification.
+
 ### 2015-09-22
 * Wrote planning report, started on the actual time plan.
 * Meeting with Prasad, notes: [[Supervisor meeting 2015-09-22]]
