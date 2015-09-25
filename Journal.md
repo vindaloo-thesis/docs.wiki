@@ -1,5 +1,13 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
+### 2015-09-25
+* Tried writing some Vindaloo programs.
+* [[Prasad's comments on the planning report]]
+* [[Meeting with Anton Ekblad]]
+
+### 2015-09-24
+* "Finished" the planning report and sent it to Prasad for approval.
+
 ### 2015-09-23
 * Refreshed memory on different formal semantics:
   * **Operational semantics** specifies program meaning in terms of implementation on some machine. Good for small examples and implementation, hard to reason about.
