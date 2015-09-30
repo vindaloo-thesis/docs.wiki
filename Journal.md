@@ -7,6 +7,7 @@ This is a journal to keep track of what we have tried and done. Outsiders are no
 
 ### 2015-09-29
 * Finished planning report (again) and got it approved.
+* Tried writing some programs in some different styles.
 
 ### 2015-09-25
 * Tried writing some Vindaloo programs.
