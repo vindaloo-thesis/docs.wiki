@@ -1,5 +1,13 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
+### 2015-09-30
+* Found presentation by Elaine Shi on (un)safe contract languages. Her aim is basically the same as ours, and she points to relevant research. We should contact her with questions/discussion when we have read up a bit more:
+  * Read about ObliVM. Not directly related to our work, but some design choices in ObliVM-lang is definitely of interest as a potential source of inspiration.
+  * Started reading about Lambda-auth. Seems to be same as above, although slightly more applicable due to its functional nature.
+
+### 2015-09-29
+* Finished planning report (again) and got it approved.
+
 ### 2015-09-25
 * Tried writing some Vindaloo programs.
 * [[Prasad's comments on the planning report]]
