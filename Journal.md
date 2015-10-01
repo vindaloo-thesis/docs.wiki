@@ -1,5 +1,10 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
+### 2015-10-01
+* Read more on lambda-auth. There's definitely inspiration to be had both there and in ObliVM, even though their domains/purposes are quite different.
+* Important question: *"How can developers annotate their programs to help our compiler to generate safe code?"*
+* Wrote the RPS example in a Haskell-like syntax, with annotations to handle cryptography and number of parties. Tomorrow: more examples and a more formal definition of the semantics.
+
 ### 2015-09-30
 * Found presentation by Elaine Shi on (un)safe contract languages. Her aim is basically the same as ours, and she points to relevant research. We should contact her with questions/discussion when we have read up a bit more:
   * Read about ObliVM. Not directly related to our work, but some design choices in ObliVM-lang is definitely of interest as a potential source of inspiration.
