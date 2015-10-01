@@ -2,7 +2,7 @@ This is a journal to keep track of what we have tried and done. Outsiders are no
 
 ### 2015-10-01
 * Read more on lambda-auth. There's definitely inspiration to be had both there and in ObliVM, even though their domains/purposes are quite different.
-* Important question: *"How can developers annotate their programs to help our compiler to generate safe code?"*
+* Important question: *"What information do we need from developers to be able to generate safe code for them?"*
 * Wrote the RPS example in a Haskell-like syntax, with annotations to handle cryptography and number of parties. Tomorrow: more examples and a more formal definition of the semantics.
 
 ### 2015-09-30
