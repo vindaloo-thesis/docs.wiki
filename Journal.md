@@ -1,5 +1,9 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
+### 2015-10-08
+* Experimented with explicit state and lenses to handle it.
+* Started reading up on Idris. It seems *very* promising for our purposes.
+
 ### 2015-10-07
 * Tried a new approach when annotating for participants (added a value, so that we have `(min,max,delta)`).
 * Noticed that this is not applicable in the MultiSig-example. This functionality is probably too specific to include in the syntax. Will focus more on basics.
