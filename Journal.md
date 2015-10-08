@@ -1,5 +1,15 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
+### 2015-10-07
+* Tried a new approach when annotating for participants (added a value, so that we have `(min,max,delta)`).
+* Noticed that this is not applicable in the MultiSig-example. This functionality is probably too specific to include in the syntax. Will focus more on basics.
+
+### 2015-10-06
+* Continued annotating for participants, noticed problems with consistency.
+
+### 2015-10-05
+* Started writing programs using annotations specifying 'participants', as a way to implicitly constrain the state machine.
+
 ### 2015-10-01
 * Read more on lambda-auth. There's definitely inspiration to be had both there and in ObliVM, even though their domains/purposes are quite different.
 * Important question: *"What information do we need from developers to be able to generate safe code for them?"*
