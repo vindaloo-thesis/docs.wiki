@@ -1,5 +1,9 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
 
+### 2015-10-09
+* Continued reading on Idris. Investigated of Effects can be used to manage side effects (persisting variables)
+* Experiments with Effects and foreign function calls in Idris.
+
 ### 2015-10-08
 * Experimented with special syntax for state type, implicit state in types and lenses to handle it.
 * Started reading up on Idris. It seems *very* promising for our purposes.
