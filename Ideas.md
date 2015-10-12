@@ -1,3 +1,4 @@
+* If we enforce not leaking ether: all transactions have to add up with input. Add a "save eth" function that is essentially a no-op but makes the compiler happy. Any ether stuck in the contract has to be explicitly expressed. Maybe offer a variant that enforces this and one that doesn't.
 * Specify invariants on (parts of) the state.
 * Specify pre- and postconditions on functions.
 * Use dependent types to model the state and constrain it in functions.
