@@ -1,4 +1,7 @@
 This is a journal to keep track of what we have tried and done. Outsiders are not guaranteed to understand anything.
+### 2015-10-12
+* Meeting with Prasad. We will focus on deducing if we can use dependent types to handle money leaking, and if we can handle state using effects. We have the week to do this.
+* Explored modeling the data store schema. 
 
 ### 2015-10-09
 * Continued reading on Idris. Investigated of Effects can be used to manage side effects (persisting variables)
