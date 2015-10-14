@@ -6,3 +6,4 @@
   1. allow devs to omit it from their function types.
   2. enforce one state per contract.
 * Distinguish between constant parameters and state. Example: multisig: `[allowedSigners]` and `#minSigners` should be able to set as a constant in the init-function/constructor.
+* Should pure functions be exportable? Yes probably, why not? If so, all ether should be sent back automatically.
