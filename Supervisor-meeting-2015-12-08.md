@@ -1,8 +1,9 @@
+* **Report**:
   * target audience?
   * compulsory courses?
   * explain things in a clear, short but non-condescending way
   * readership/preliminaries: funkprog and types
-  * remove byzantine?
+  * remove "byzantine"?
   * feynman's lectures
   * john camilleri's licenciate thesis
   * talk about contracts, then Ethereum
@@ -19,11 +20,10 @@
   * ether as an (un)countable noun?
   * comparision with bitcoin should be in footnote, or qualified, perhaps with reference to future section
   * explain DoS breifly
+  * conclusion: restructure, reassure
 
-restructure, reassure
 
-
-* Presentation:
+* **Presentation**:
   * *what* is the contribution?
   * does *anything* run?
   * name of the language
