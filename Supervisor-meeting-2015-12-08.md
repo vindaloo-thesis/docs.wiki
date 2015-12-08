@@ -1,13 +1,16 @@
 * Prasad gone 23/12-23/1
 * **Report**:
+  * Main takeaway: Reorder sections.
   * target audience?
   * compulsory courses?
   * explain things in a clear, short, but non-condescending way
-  * readership/preliminaries: funkprog and types
+  * readership/preliminaries section before main chapters: funkprog (...such as Haskell) and types.
+  * Assume reader familiar with turing-completeness or not?
   * remove "byzantine"?
-  * feynman's lectures
-  * john camilleri's licenciate thesis
-  * talk about contracts, then Ethereum
+  * feynman's lectures. Inspiration.
+  * john camilleri's licenciate thesis. He talks about contracts in a nice way. (http://www.cse.chalmers.se/~cajohn/)
+  * talk about contracts, then Ethereum?
+  * Talk about Idris before Ethereum?
   * structure, then text
   * locate sentences/paragraphs/sections that are nontechnical, put them in the beginning
   * start with newspaper level, then gradually introduce code and technical terms
@@ -25,7 +28,7 @@
   * *what* is the contribution?
   * does *anything* run?
   * name of the language
-  * prioritize examples
+  * priorities: Code generator > Examples > Simulation > Restructuring report
   * proof-of-concept; not prototype or production
   * remove unnecessary output (post-script?)
   * simulator is enough in a pinch; code gen would be best
